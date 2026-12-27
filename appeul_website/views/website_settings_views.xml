@@ -26,6 +26,17 @@
                             <field name="appeul_terms_url" placeholder="/terms"/>
                         </group>
                     </group>
+                    <group string="Footer">
+                        <group>
+                            <field name="appeul_footer_phone" widget="phone"/>
+                            <field name="appeul_footer_email" widget="email"/>
+                        </group>
+                        <group>
+                            <field name="appeul_facebook_url" placeholder="https://www.facebook.com/your-page"/>
+                            <field name="appeul_instagram_url" placeholder="https://www.instagram.com/p/POST_ID/"/>
+                            <field name="appeul_tiktok_url" placeholder="https://www.tiktok.com/@your-account/video/123456"/>
+                        </group>
+                    </group>
                 </sheet>
             </form>
         </field>

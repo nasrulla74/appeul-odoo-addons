@@ -1,7 +1,16 @@
+import re
+from urllib.parse import urlencode
+
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
 PREFIX = "/appeul"
+
+SOCIAL_URLS = {
+    "facebook": r"https://(?:www\.)?facebook\.com/([\w.]+)",
+    "instagram": r"https://(?:www\.)?instagram\.com/((?:p|reel)/[\w-]+)",
+    "tiktok": r"https://(?:www\.)?tiktok\.com/(@[\w.]+/video/([0-9]+))",
+}
 
 
 class Website(models.Model):
@@ -14,6 +23,57 @@ class Website(models.Model):
     appeul_team_id = fields.Many2one("crm.team", string="Appeul intake team", check_company=True)
     appeul_privacy_url = fields.Char(string="Owner-managed privacy page")
     appeul_terms_url = fields.Char(string="Owner-managed terms page")
+    appeul_footer_phone = fields.Char(string="Public phone")
+    appeul_footer_email = fields.Char(string="Public email")
+    appeul_facebook_url = fields.Char(string="Facebook Page URL")
+    appeul_instagram_url = fields.Char(string="Instagram post or reel URL")
+    appeul_tiktok_url = fields.Char(string="TikTok video URL")
+
+    @api.constrains("appeul_facebook_url", "appeul_instagram_url", "appeul_tiktok_url")
+    def _check_appeul_social_urls(self):
+        for site in self:
+            for provider in SOCIAL_URLS:
+                url = site[f"appeul_{provider}_url"]
+                if url and not site._appeul_social_match(provider, url):
+                    raise ValidationError(_("Enter a public HTTPS URL for the Facebook Page, Instagram post or reel, or TikTok video."))
+
+    def _appeul_social_match(self, provider, url):
+        return re.fullmatch(SOCIAL_URLS[provider] + r"/?(?:[?#][^\s]*)?", url.strip(), re.ASCII)
+
+    def _appeul_social_embeds(self):
+        self.ensure_one()
+        embeds = []
+        for provider in SOCIAL_URLS:
+            url = self[f"appeul_{provider}_url"]
+            match = url and self._appeul_social_match(provider, url)
+            if not match:
+                continue
+            if provider == "facebook":
+                label = "Facebook"
+                link = f"https://www.facebook.com/{match[1]}/"
+                src = "https://www.facebook.com/plugins/page.php?" + urlencode({
+                    "href": link, "tabs": "timeline", "width": 300, "height": 500,
+                })
+            elif provider == "instagram":
+                label = "Instagram"
+                link = f"https://www.instagram.com/{match[1]}/"
+                src = link + "embed/"
+            else:
+                label = "TikTok"
+                link = f"https://www.tiktok.com/{match[1]}"
+                src = f"https://www.tiktok.com/player/v1/{match[2]}"
+            embeds.append({"label": label, "url": link, "src": src})
+        return embeds
+
+    def _appeul_navigation(self, home):
+        self.ensure_one()
+        menus = self.menu_id.child_id
+        home_links = menus.filtered(
+            lambda menu: menu.is_visible and not menu.child_id and not menu.is_mega_menu
+            and menu.url in ("/", PREFIX, PREFIX + "/")
+        )
+        primary = home_links.filtered(lambda menu: menu.url.rstrip("/") == home.rstrip("/"))[:1]
+        return menus - (home_links - primary) if primary else menus
 
     @api.constrains("appeul_enabled", "appeul_privacy_url", "appeul_terms_url")
     def _check_appeul_settings(self):

@@ -1,7 +1,7 @@
 {
     "name": "Appeul Corporate Website",
     "summary": "Corporate service catalog, eligibility and CRM intake",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.1.0",
     "category": "Website/Website",
     "author": "Appeul Holdings Pvt. Ltd.",
     "website": "https://appeul.com",
@@ -38,6 +38,7 @@
             "appeul_website/static/src/scss/products.scss",
             "appeul_website/static/src/scss/forms.scss",
             "appeul_website/static/src/js/eligibility.js",
+            "appeul_website/static/src/js/social.js",
         ],
     },
     "application": True,

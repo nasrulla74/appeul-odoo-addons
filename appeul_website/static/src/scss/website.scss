@@ -30,9 +30,9 @@
         line-height: 1.12;
         letter-spacing: -.035em;
     }
-    h1 { font-size: clamp(2.3rem, 4.1vw, 4rem); }
-    h2 { font-size: clamp(1.6rem, 3.25vw, 2.65rem); }
-    h3 { font-size: 1.25rem; }
+    h1 { font-size: clamp(2rem, 3.7vw, 3.5rem); }
+    h2 { font-size: clamp(1.5rem, 2.8vw, 2.25rem); }
+    h3 { font-size: 1.15rem; }
     h2 + p, h3 + p { margin-top: .8rem; }
 
     a { color: var(--appeul-accent); }
@@ -52,9 +52,12 @@
         border-bottom: 1px solid var(--appeul-supporting);
 
         .navbar { padding: .8rem .95rem; }
-        .nav-link {
+        .navbar-nav { gap: .25rem .65rem; }
+        .navbar-nav > li > a {
+            display: block;
             color: var(--appeul-primary);
-            padding-inline: .85rem;
+            font-size: .9375rem;
+            padding: .5rem .65rem;
         }
         .nav-link:hover, .nav-link.active, [aria-current="page"] {
             color: var(--appeul-accent);
@@ -101,7 +104,7 @@
     }
     .appeul-intro {
         max-width: 60ch;
-        font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+        font-size: clamp(1rem, 1.4vw, 1.125rem);
     }
     .appeul-eyebrow, .appeul-category {
         color: var(--appeul-accent);
@@ -119,9 +122,44 @@
     }
     .appeul-footer {
         padding-block: 2rem;
-        background: var(--appeul-primary);
+        background: #171617;
         color: var(--appeul-white);
+        font-size: .9375rem;
         a { color: var(--appeul-supporting); }
+        .appeul-wordmark { color: var(--appeul-white); }
+    }
+    .appeul-footer-contact,
+    .appeul-social-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(unquote("min(100%, 16rem)"), 1fr));
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    .appeul-footer-contact strong { display: block; margin-bottom: .25rem; }
+    .appeul-social {
+        border: 1px solid #555;
+        border-radius: .65rem;
+        padding: .75rem;
+        summary { cursor: pointer; }
+        iframe {
+            display: block;
+            width: 100%;
+            max-width: 24rem;
+            height: 32rem;
+            border: 0;
+            margin-top: .75rem;
+            background: #fff;
+        }
+    }
+    .appeul-footer-nav {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-block: 1rem;
+        margin-bottom: .75rem;
+        border-block: 1px solid #555;
     }
 
     @media (max-width: 767.98px) {

@@ -75,11 +75,16 @@ def public_plan(site, plan):
 
 def render(page, site, **values):
     first_product = catalog(site)[:1]
+    home = "/" if site.homepage_url == PREFIX else PREFIX
     links = {
         "appeul_logo": bool(site.appeul_logo),
         "appeul_logo_url": f"{PREFIX}/logo",
-        "appeul_home": "/" if site.homepage_url == PREFIX else PREFIX,
+        "appeul_home": home,
         "appeul_use_menu": site.appeul_use_website_menu,
+        "appeul_menu": request.env.website._appeul_navigation(home) if site.appeul_use_website_menu else (),
+        "appeul_footer_phone": site.appeul_footer_phone,
+        "appeul_footer_email": site.appeul_footer_email,
+        "appeul_social_embeds": site._appeul_social_embeds(),
         "appeul_privacy": site.appeul_privacy_url,
         "appeul_terms": site.appeul_terms_url,
         "appeul_start": public_product(first_product)["apply_url"] if first_product else f"{PREFIX}/contact",

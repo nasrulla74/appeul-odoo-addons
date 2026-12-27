@@ -1,5 +1,6 @@
 from lxml import html
 
+from odoo.exceptions import ValidationError
 from odoo.tests import HttpCase, tagged
 
 
@@ -52,4 +53,27 @@ class TestWebsite(HttpCase):
         site.action_appeul_add_navigation()
         self.assertEqual(configured, root.child_id)
         site.appeul_use_website_menu = True
-        self.assertIn('href="/appeul/products"', self.url_open("/appeul").text)
+        dom = html.fromstring(self.url_open("/appeul").content)
+        links = dom.xpath("//ul[contains(@class, 'navbar-nav')]/li/a")
+        self.assertIn("/appeul/products", [link.get("href") for link in links])
+        self.assertTrue(all("nav-link" in link.get("class", "").split() for link in links))
+        self.assertEqual(sum(link.get("href") in ("/", "/appeul") for link in links), 1)
+
+    def test_footer_social_sources(self):
+        site = self.env.ref("base.default_website")
+        with self.assertRaises(ValidationError), self.env.cr.savepoint():
+            site.appeul_tiktok_url = "https://www.tiktok.com.example/@user/video/123"
+        site.write({
+            "appeul_enabled": True,
+            "appeul_facebook_url": "https://www.facebook.com/appeul/",
+            "appeul_instagram_url": "https://www.instagram.com/reel/ABC_123/?igsh=share",
+            "appeul_tiktok_url": "https://www.tiktok.com/@appeul/video/123",
+        })
+        dom = html.fromstring(self.url_open("/appeul").content)
+        footer = dom.xpath("//footer[@class='appeul-footer']")[0]
+        embeds = footer.xpath(".//details/@data-embed-url")
+        self.assertEqual(len(embeds), 3)
+        self.assertIn("tabs=timeline", embeds[0])
+        self.assertEqual(embeds[1], "https://www.instagram.com/reel/ABC_123/embed/")
+        self.assertEqual(embeds[2], "https://www.tiktok.com/player/v1/123")
+        self.assertFalse(footer.xpath(".//iframe"))
