@@ -14,5 +14,5 @@ if ! "$odoo_bin" --version | grep -Eq 'Odoo (Server )?20\.0([[:space:]-]|$)'; th
     exit 2
 fi
 exec "$odoo_bin" -c "$ODOO_CONFIG" -d "$ODOO_TEST_DB" \
-    --addons-path="$ODOO_CORE_ADDONS,$root/addons" --stop-after-init --without-demo=all \
+    --addons-path="$ODOO_CORE_ADDONS,$root" --stop-after-init --without-demo=all \
     -i appeul_website
