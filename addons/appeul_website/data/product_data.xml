@@ -1,0 +1,200 @@
+<odoo noupdate="1">
+    <record id="product_accounting_essentials" model="product.template">
+        <field name="name">Appeul Accounting Essentials</field>
+        <field name="type">service</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="list_price">0</field>
+        <field name="categ_id" ref="category_accounting"/>
+        <field name="appeul_published" eval="True"/>
+        <field name="appeul_slug">accounting-essentials</field>
+        <field name="appeul_subtitle">Basic Accounting Management &amp; GST Submission</field>
+        <field name="appeul_headline">Professional Accounting. Simplified Compliance.</field>
+        <field name="appeul_summary">Affordable and professional accounting management services for small businesses in the Maldives with annual sales below MVR 2 million.</field>
+        <field name="appeul_audience">Small companies
+Sole proprietorships
+Retail businesses
+Online businesses
+Professional service providers
+Small importers and distributors</field>
+    </record>
+    <record id="feature_included_1" model="appeul.service.feature">
+        <field name="name">Monthly bookkeeping</field>
+        <field name="product_tmpl_id" ref="product_accounting_essentials"/>
+        <field name="kind">included</field>
+        <field name="sequence">10</field>
+        <field name="published" eval="True"/>
+    </record>
+    <record id="feature_included_2" model="appeul.service.feature">
+        <field name="name">Sales invoice recording</field>
+        <field name="product_tmpl_id" ref="product_accounting_essentials"/>
+        <field name="kind">included</field>
+        <field name="sequence">20</field>
+        <field name="published" eval="True"/>
+    </record>
+    <record id="feature_included_3" model="appeul.service.feature">
+        <field name="name">Purchase invoice recording</field>
+        <field name="product_tmpl_id" ref="product_accounting_essentials"/>
+        <field name="kind">included</field>
+        <field name="sequence">30</field>
+        <field name="published" eval="True"/>
+    </record>
+    <record id="feature_included_4" model="appeul.service.feature">
+        <field name="name">Income and expense classification</field>
+        <field name="product_tmpl_id" ref="product_accounting_essentials"/>
+        <field name="kind">included</field>
+        <field name="sequence">40</field>
+        <field name="published" eval="True"/>
+    </record>
+    <record id="feature_included_5" model="appeul.service.feature">
+        <field name="name">Accounts receivable summary</field>
+        <field name="product_tmpl_id" ref="product_accounting_essentials"/>
+        <field name="kind">included</field>
+        <field name="sequence">50</field>
+        <field name="published" eval="True"/>
+    </record>
+    <record id="feature_included_6" model="appeul.service.feature">
+        <field name="name">Accounts payable summary</field>
+        <field name="product_tmpl_id" ref="product_accounting_essentials"/>
+        <field name="kind">included</field>
+        <field name="sequence">60</field>
+        <field name="published" eval="True"/>
+    </record>
+    <record id="feature_included_7" model="appeul.service.feature">
+        <field name="name">GST calculation</field>
+        <field name="product_tmpl_id" ref="product_accounting_essentials"/>
+        <field name="kind">included</field>
+        <field name="sequence">70</field>
+        <field name="published" eval="True"/>
+    </record>
+    <record id="feature_included_8" model="appeul.service.feature">
+        <field name="name">GST return preparation</field>
+        <field name="product_tmpl_id" ref="product_accounting_essentials"/>
+        <field name="kind">included</field>
+        <field name="sequence">80</field>
+        <field name="published" eval="True"/>
+    </record>
+    <record id="feature_included_9" model="appeul.service.feature">
+        <field name="name">GST submission where applicable and authorized</field>
+        <field name="product_tmpl_id" ref="product_accounting_essentials"/>
+        <field name="kind">included</field>
+        <field name="sequence">90</field>
+        <field name="published" eval="True"/>
+    </record>
+    <record id="feature_included_10" model="appeul.service.feature">
+        <field name="name">Profit and loss reporting</field>
+        <field name="product_tmpl_id" ref="product_accounting_essentials"/>
+        <field name="kind">included</field>
+        <field name="sequence">100</field>
+        <field name="published" eval="True"/>
+    </record>
+    <record id="feature_included_11" model="appeul.service.feature">
+        <field name="name">Balance sheet reporting</field>
+        <field name="product_tmpl_id" ref="product_accounting_essentials"/>
+        <field name="kind">included</field>
+        <field name="sequence">110</field>
+        <field name="published" eval="True"/>
+    </record>
+    <record id="feature_included_12" model="appeul.service.feature">
+        <field name="name">Accounting support</field>
+        <field name="product_tmpl_id" ref="product_accounting_essentials"/>
+        <field name="kind">included</field>
+        <field name="sequence">120</field>
+        <field name="published" eval="True"/>
+    </record>
+    <record id="feature_optional_1" model="appeul.service.feature">
+        <field name="name">Bank reconciliation</field>
+        <field name="product_tmpl_id" ref="product_accounting_essentials"/>
+        <field name="kind">optional</field>
+        <field name="sequence">10</field>
+        <field name="published" eval="True"/>
+    </record>
+    <record id="feature_optional_2" model="appeul.service.feature">
+        <field name="name">Payroll management</field>
+        <field name="product_tmpl_id" ref="product_accounting_essentials"/>
+        <field name="kind">optional</field>
+        <field name="sequence">20</field>
+        <field name="published" eval="True"/>
+    </record>
+    <record id="feature_optional_3" model="appeul.service.feature">
+        <field name="name">Income tax preparation and submission</field>
+        <field name="product_tmpl_id" ref="product_accounting_essentials"/>
+        <field name="kind">optional</field>
+        <field name="sequence">30</field>
+        <field name="published" eval="True"/>
+    </record>
+    <record id="feature_optional_4" model="appeul.service.feature">
+        <field name="name">Xpat management</field>
+        <field name="product_tmpl_id" ref="product_accounting_essentials"/>
+        <field name="kind">optional</field>
+        <field name="sequence">40</field>
+        <field name="published" eval="True"/>
+    </record>
+    <record id="feature_optional_5" model="appeul.service.feature">
+        <field name="name">Historical accounting cleanup</field>
+        <field name="product_tmpl_id" ref="product_accounting_essentials"/>
+        <field name="kind">optional</field>
+        <field name="sequence">50</field>
+        <field name="published" eval="True"/>
+    </record>
+    <record id="feature_optional_6" model="appeul.service.feature">
+        <field name="name">Additional transaction processing</field>
+        <field name="product_tmpl_id" ref="product_accounting_essentials"/>
+        <field name="kind">optional</field>
+        <field name="sequence">60</field>
+        <field name="published" eval="True"/>
+    </record>
+    <record id="feature_optional_7" model="appeul.service.feature">
+        <field name="name">Odoo accounting setup</field>
+        <field name="product_tmpl_id" ref="product_accounting_essentials"/>
+        <field name="kind">optional</field>
+        <field name="sequence">70</field>
+        <field name="published" eval="False"/>
+    </record>
+    <record id="feature_optional_8" model="appeul.service.feature">
+        <field name="name">Odoo hosting and maintenance</field>
+        <field name="product_tmpl_id" ref="product_accounting_essentials"/>
+        <field name="kind">optional</field>
+        <field name="sequence">80</field>
+        <field name="published" eval="False"/>
+    </record>
+    <record id="feature_excluded_1" model="appeul.service.feature">
+        <field name="name">Statutory audit</field>
+        <field name="product_tmpl_id" ref="product_accounting_essentials"/>
+        <field name="kind">excluded</field>
+        <field name="sequence">10</field>
+        <field name="published" eval="True"/>
+    </record>
+    <record id="feature_excluded_2" model="appeul.service.feature">
+        <field name="name">Legal representation</field>
+        <field name="product_tmpl_id" ref="product_accounting_essentials"/>
+        <field name="kind">excluded</field>
+        <field name="sequence">20</field>
+        <field name="published" eval="True"/>
+    </record>
+    <record id="feature_excluded_3" model="appeul.service.feature">
+        <field name="name">Tax dispute representation unless separately agreed</field>
+        <field name="product_tmpl_id" ref="product_accounting_essentials"/>
+        <field name="kind">excluded</field>
+        <field name="sequence">30</field>
+        <field name="published" eval="True"/>
+    </record>
+    <record id="feature_excluded_4" model="appeul.service.feature">
+        <field name="name">Services outside the agreed monthly scope</field>
+        <field name="product_tmpl_id" ref="product_accounting_essentials"/>
+        <field name="kind">excluded</field>
+        <field name="sequence">40</field>
+        <field name="published" eval="True"/>
+    </record>
+    <record id="faq_eligibility" model="appeul.service.faq">
+        <field name="product_tmpl_id" ref="product_accounting_essentials"/>
+        <field name="name">Does the annual sales limit determine GST registration?</field>
+        <field name="answer">Appeul uses this annual sales limit to assess eligibility for its standard packages. GST obligations are assessed separately under applicable Maldives legislation.</field>
+        <field name="published" eval="True"/>
+    </record>
+    <record id="faq_submission" model="appeul.service.faq">
+        <field name="product_tmpl_id" ref="product_accounting_essentials"/>
+        <field name="name">Can Appeul submit my GST return?</field>
+        <field name="answer">Appeul can include submission in the agreed service scope where applicable and with the customer's authorization.</field>
+        <field name="published" eval="True"/>
+    </record>
+</odoo>

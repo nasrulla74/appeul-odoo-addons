@@ -1,0 +1,139 @@
+@font-face {
+    font-family: "Appeul Inter";
+    src: url("/appeul_website/static/src/fonts/Inter.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+#wrapwrap.appeul-page > .o_skip_to_content {
+    display: none;
+}
+
+.appeul-site {
+    --appeul-primary: #{$appeul-primary};
+    --appeul-accent: #{$appeul-accent};
+    --appeul-highlight: #{$appeul-highlight};
+    --appeul-supporting: #{$appeul-supporting};
+    --appeul-white: #{$appeul-white};
+    --appeul-tint: #f8f5fc;
+    --appeul-radius: 1.2rem;
+
+    background: var(--appeul-white);
+    color: var(--appeul-primary);
+    font-family: "Appeul Inter", system-ui, sans-serif;
+    line-height: 1.65;
+
+    h1, h2, h3 {
+        color: inherit;
+        font-family: inherit;
+        font-weight: 720;
+        line-height: 1.12;
+        letter-spacing: -.035em;
+    }
+    h1 { font-size: clamp(2.3rem, 4.1vw, 4rem); }
+    h2 { font-size: clamp(1.6rem, 3.25vw, 2.65rem); }
+    h3 { font-size: 1.25rem; }
+    h2 + p, h3 + p { margin-top: .8rem; }
+
+    a { color: var(--appeul-accent); }
+    :focus-visible {
+        outline: .18rem solid var(--appeul-highlight);
+        outline-offset: .22rem;
+    }
+
+    .appeul-section {
+        padding-block: clamp(2.5rem, 6vw, 5rem);
+    }
+    .appeul-header {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 20;
+        background: var(--appeul-white);
+        border-bottom: 1px solid var(--appeul-supporting);
+
+        .navbar { padding: .8rem .95rem; }
+        .nav-link {
+            color: var(--appeul-primary);
+            padding-inline: .85rem;
+        }
+        .nav-link:hover, .nav-link.active, [aria-current="page"] {
+            color: var(--appeul-accent);
+            text-decoration: underline;
+            text-underline-offset: .24em;
+        }
+    }
+    .appeul-wordmark {
+        color: var(--appeul-primary);
+        font-size: 1.55rem;
+        font-weight: 800;
+        letter-spacing: -.06em;
+        img {
+            display: block;
+            object-fit: contain;
+            width: auto;
+            max-width: unquote("min(8rem, 27vw)");
+        }
+    }
+    .appeul-skip {
+        position: absolute;
+        z-index: 30;
+        background: var(--appeul-white);
+        padding: .5rem 1rem;
+    }
+    .appeul-hero {
+        background: var(--appeul-primary);
+        color: var(--appeul-white);
+    }
+    .appeul-hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+        align-items: center;
+        gap: clamp(1.5rem, 4vw, 4rem);
+        &::before, &::after { content: none; }
+    }
+    .appeul-illustration {
+        border-radius: 1.6rem;
+        border: 1px solid #594279;
+        background: #25104f;
+        max-width: 29rem;
+        width: 100%;
+        svg { display: block; width: 100%; height: auto; }
+    }
+    .appeul-intro {
+        max-width: 60ch;
+        font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+    }
+    .appeul-eyebrow, .appeul-category {
+        color: var(--appeul-accent);
+        font-weight: 700;
+        font-size: .86rem;
+    }
+    .appeul-hero .appeul-eyebrow, .appeul-hero a.appeul-hero-link {
+        color: var(--appeul-supporting);
+    }
+    .appeul-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1.15rem;
+    }
+    .appeul-footer {
+        padding-block: 2rem;
+        background: var(--appeul-primary);
+        color: var(--appeul-white);
+        a { color: var(--appeul-supporting); }
+    }
+
+    @media (max-width: 767.98px) {
+        .appeul-hero-grid { grid-template-columns: minmax(0, 1fr); }
+        .appeul-illustration { max-width: 19rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: .01ms !important;
+            transition-duration: .01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}

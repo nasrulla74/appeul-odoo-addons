@@ -1,0 +1,20 @@
+<odoo>
+    <record id="access_appeul_service_plan_manager" model="ir.access">
+        <field name="name">Appeul plan administration</field>
+        <field name="model_id" ref="model_appeul_service_plan"/>
+        <field name="group_id" ref="base.group_system"/>
+        <field name="operation">crud</field>
+    </record>
+    <record id="access_appeul_service_feature_manager" model="ir.access">
+        <field name="name">Appeul feature administration</field>
+        <field name="model_id" ref="model_appeul_service_feature"/>
+        <field name="group_id" ref="base.group_system"/>
+        <field name="operation">crud</field>
+    </record>
+    <record id="access_appeul_service_faq_manager" model="ir.access">
+        <field name="name">Appeul FAQ administration</field>
+        <field name="model_id" ref="model_appeul_service_faq"/>
+        <field name="group_id" ref="base.group_system"/>
+        <field name="operation">crud</field>
+    </record>
+</odoo>

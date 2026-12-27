@@ -1,0 +1,69 @@
+<odoo>
+    <template id="application" name="Eligibility and Quotation">
+        <t t-call="appeul_website.layout">
+            <t t-set="additional_title">Eligibility and Quotation</t>
+            <section class="appeul-hero">
+                <div class="container appeul-section">
+                    <p class="appeul-eyebrow"><t t-out="product['name']"/></p>
+                    <h1>Check eligibility and request a quotation</h1>
+                    <p class="appeul-intro">Share a few details about your business for an initial assessment.</p>
+                    
+                </div>
+            </section>
+            <section class="container appeul-section">
+                <t t-call="appeul_website.intake_form"/>
+            </section>
+        </t>
+    </template>
+    <template id="intake_form" name="Appeul Enquiry Form">
+        <form class="appeul-form appeul-card" t-att-action="form_url" method="post"
+              t-att-data-turnover-limit="product['turnover_limit'] if product else None">
+            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+            <input type="hidden" name="submission_key" t-att-value="submission_key"/>
+            <div hidden="hidden" aria-hidden="true">
+                <label for="appeul-website-url">Website URL</label>
+                <input id="appeul-website-url" name="website_url" tabindex="-1" autocomplete="off"/>
+            </div>
+            <div t-if="errors" class="alert alert-danger" role="alert">
+                <ul class="mb-0"><li t-foreach="errors" t-as="error" t-out="error"/></ul>
+            </div>
+            <div class="appeul-field-grid">
+                <label>Full name <input class="form-control" name="name" required="required"
+                    autocomplete="name" maxlength="120" t-att-value="values.get('name')"/></label>
+                <label>Email <input class="form-control" name="email" type="email" required="required"
+                    autocomplete="email" maxlength="254" t-att-value="values.get('email')"/></label>
+                <label>Business name (optional) <input class="form-control" name="business"
+                    autocomplete="organization" maxlength="160" t-att-value="values.get('business')"/></label>
+                <label>Phone (optional) <input class="form-control" name="phone" type="tel"
+                    autocomplete="tel" maxlength="60" t-att-value="values.get('phone')"/></label>
+                <t t-if="product">
+                    <label>Annual sales (MVR) <input class="form-control" name="annual_sales" inputmode="decimal"
+                        required="required" maxlength="16" pattern="[0-9]{1,12}([.][0-9]{1,2})?"
+                        t-att-value="values.get('annual_sales')"/></label>
+                    <label>Monthly transactions (optional) <input class="form-control" name="transactions"
+                        inputmode="numeric" maxlength="9" pattern="[0-9]{1,9}" t-att-value="values.get('transactions')"/></label>
+                    <label t-if="plans">Preferred plan (optional)
+                        <select class="form-select" name="plan">
+                            <option value="">Help me choose</option>
+                            <option t-foreach="plans" t-as="plan" t-att-value="plan[0]"
+                                    t-att-selected="values.get('plan') == str(plan[0])"
+                                    t-att-data-turnover="plan[2]" t-att-data-transactions="plan[3]" t-out="plan[1]"/>
+                        </select>
+                    </label>
+                </t>
+            </div>
+            <p t-if="product" class="appeul-eligibility" role="status" aria-live="polite"
+               data-eligible="Your figures are within the standard package limits. Appeul will review your submission."
+               data-review="Your figures need a manual review. You can still request a quotation."/>
+            <label><t t-if="product">Tell us more (optional)</t><t t-else="">Message</t>
+                <textarea class="form-control" name="message" rows="5" maxlength="3000"
+                          t-att-required="not product" t-out="values.get('message')"/>
+            </label>
+            <p t-if="product" class="appeul-form-note">This assessment covers Appeul's commercial packages. GST obligations are assessed separately.</p>
+            <p t-if="appeul_privacy" class="appeul-form-note"><a t-att-href="appeul_privacy">Read our privacy policy</a></p>
+            <button type="submit" class="appeul-button">
+                <t t-if="product">Request a quotation</t><t t-else="">Send enquiry</t>
+            </button>
+        </form>
+    </template>
+</odoo>

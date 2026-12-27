@@ -1,0 +1,21 @@
+<odoo>
+    <template id="about" name="About Us">
+        <t t-call="appeul_website.layout">
+            <t t-set="additional_title">About Us</t>
+            <section class="appeul-hero">
+                <div class="container appeul-section">
+                    
+                    <h1>About Appeul</h1>
+                    <p class="appeul-intro">Business management services for small businesses in the Maldives.</p>
+                    
+                </div>
+            </section>
+            <section class="container appeul-section oe_structure" id="appeul_about_content">
+                <h2>Appeul Holdings Pvt. Ltd.</h2>
+                <p>Appeul turns ongoing business processes into defined service packages with a clear scope.
+                   Our first product, Appeul Accounting Essentials, provides monthly accounting support and GST return preparation where applicable.</p>
+                <a class="appeul-button" href="/appeul/products">Explore products</a>
+            </section>
+        </t>
+    </template>
+</odoo>

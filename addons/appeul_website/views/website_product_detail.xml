@@ -1,0 +1,80 @@
+<odoo>
+    <template id="product_detail" name="Service Details">
+        <t t-call="appeul_website.layout">
+            <t t-set="additional_title">Service Details</t>
+            <t t-set="additional_title" t-value="product['name']"/>
+            <section class="appeul-hero">
+                <div class="container appeul-section">
+                    <p class="appeul-eyebrow"><t t-out="product['category']"/></p>
+                    <h1><t t-out="product['name']"/></h1>
+                    <p class="appeul-intro"><t t-out="product['subtitle']"/></p>
+                    <a class="appeul-button" t-att-href="product['apply_url']">Request a quotation</a>
+                </div>
+            </section>
+            <section class="container appeul-section">
+                <div class="appeul-detail-grid">
+                    <div>
+                        <h2 t-out="product['headline'] or product['name']"/>
+                        <p class="appeul-intro" t-out="product['summary']"/>
+                        <h3 t-if="product['audience']">Who it's for</h3>
+                        <ul t-if="product['audience']" class="appeul-checklist">
+                            <li t-foreach="product['audience']" t-as="audience" t-out="audience"/>
+                        </ul>
+                    </div>
+                    <aside class="appeul-card appeul-tint">
+                        <h3>Standard package eligibility</h3>
+                        <p>Annual sales must be below <strong>MVR <t t-out="'{:,}'.format(product['turnover_limit'])"/></strong>.
+                           We assess GST obligations separately under applicable Maldives legislation.</p>
+                        <a class="appeul-text-link" t-att-href="product['apply_url']">Check eligibility</a>
+                    </aside>
+                </div>
+            </section>
+            <section t-if="features" class="appeul-tint">
+                <div class="container appeul-section">
+                    <h2>Service scope</h2>
+                    <div class="appeul-grid">
+                        <t t-set="feature_groups" t-value="[('included', 'Included services'), ('optional', 'Optional services'), ('excluded', 'Excluded services')]"/>
+                        <t t-foreach="feature_groups" t-as="group">
+                            <t t-set="group_features" t-value="[name for kind, name in features if kind == group[0]]"/>
+                            <article t-if="group_features" class="appeul-card">
+                                <h3 t-out="group[1]"/>
+                                <ul><li t-foreach="group_features" t-as="feature" t-out="feature"/></ul>
+                            </article>
+                        </t>
+                    </div>
+                </div>
+            </section>
+            <section class="container appeul-section">
+                <h2>Monthly service plans</h2>
+                <div t-if="plans" class="appeul-grid">
+                    <article t-foreach="plans" t-as="plan" t-attf-class="appeul-card #{'appeul-featured' if plan['featured'] else ''}">
+                        <h3 t-out="plan['name']"/>
+                        <div t-if="plan['amount']" class="appeul-price">
+                            <span t-if="plan['starting_from']">Starting from </span>
+                            <strong t-out="plan['amount']"/> <span t-out="plan['billing_label']"/>
+                            <small t-if="plan['tax_display'] == 'included'">Tax inclusive</small>
+                            <small t-if="plan['tax_display'] == 'excluded'">Tax exclusive</small>
+                        </div>
+                        <p t-elif="plan['show_quote']">Request a quotation</p>
+                        <ul t-if="plan['turnover_limit'] or plan['transaction_limit'] or plan['features']">
+                            <li t-if="plan['turnover_limit']">Annual sales below MVR <t t-out="'{:,}'.format(plan['turnover_limit'])"/></li>
+                            <li t-if="plan['transaction_limit']">Up to <t t-out="plan['transaction_limit']"/> monthly transactions</li>
+                            <li t-foreach="plan['features']" t-as="feature" t-out="feature"/>
+                        </ul>
+                        <a class="appeul-text-link" t-attf-href="#{product['apply_url']}?plan=#{plan['id']}">Enquire about this plan</a>
+                    </article>
+                </div>
+                <p t-else="">Tell us about your business so we can prepare a monthly quotation.</p>
+                <a t-if="not plans" class="appeul-button" t-att-href="product['apply_url']">Request a quotation</a>
+            </section>
+            <section t-if="faqs" class="appeul-tint">
+                <div class="container appeul-section">
+                    <h2>Frequently asked questions</h2>
+                    <details class="appeul-faq" t-foreach="faqs" t-as="faq">
+                        <summary t-out="faq[0]"/><p t-out="faq[1]"/>
+                    </details>
+                </div>
+            </section>
+        </t>
+    </template>
+</odoo>

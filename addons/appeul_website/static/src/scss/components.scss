@@ -1,0 +1,44 @@
+.appeul-site {
+    .appeul-button {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        border: 1px solid transparent;
+        border-radius: .7rem;
+        padding: .62rem 1rem;
+        background: var(--appeul-accent);
+        color: var(--appeul-white);
+        font: inherit;
+        font-weight: 680;
+        text-decoration: none;
+        transition: box-shadow .16s ease, background-color .16s ease;
+        &:hover {
+            background: #500092;
+            color: var(--appeul-white);
+            box-shadow: 0 4px 12px rgba(25, 0, 71, .16);
+        }
+    }
+    .appeul-hero .appeul-button { border-color: var(--appeul-highlight); }
+    .appeul-card {
+        padding: clamp(1.15rem, 3vw, 2rem);
+        border-radius: var(--appeul-radius);
+        border: 1px solid var(--appeul-supporting);
+        background: var(--appeul-white);
+        box-shadow: 0 6px 24px rgba(25, 0, 71, .055);
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+    .appeul-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(unquote("min(100%, 17rem)"), 1fr));
+        gap: 1.25rem;
+    }
+    .appeul-tint { background: var(--appeul-tint); }
+    .appeul-text-link { font-weight: 680; }
+    .appeul-faq {
+        border-bottom: 1px solid var(--appeul-supporting);
+        padding: .85rem 0;
+        summary { cursor: pointer; font-weight: 680; }
+        p { margin: .65rem 0 0; }
+    }
+}

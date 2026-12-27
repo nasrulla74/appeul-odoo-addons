@@ -1,0 +1,25 @@
+.appeul-site {
+    .appeul-form {
+        max-width: 54rem;
+        margin-inline: auto;
+        .appeul-field-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(unquote("min(100%, 17rem)"), 1fr));
+            gap: 1rem;
+        }
+        label { display: block; font-weight: 650; }
+        textarea { resize: vertical; }
+        .form-control, .form-select {
+            margin-top: .25rem;
+            border-color: #786b88;
+        }
+        > label, > button { margin-top: 1.25rem; }
+    }
+    .appeul-eligibility:not(:empty) {
+        padding: .85rem;
+        margin-top: 1rem;
+        background: var(--appeul-tint);
+        border-inline-start: .22rem solid var(--appeul-accent);
+    }
+    .appeul-form-note { font-size: .93rem; margin: .75rem 0 0; }
+}

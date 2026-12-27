@@ -1,0 +1,16 @@
+<odoo noupdate="1">
+    <record id="mail_template_follow_up" model="mail.template">
+        <field name="name">Appeul: Enquiry Follow-up</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="subject">Your enquiry with Appeul Holdings</field>
+        <field name="email_from">{{ user.email_formatted or object.company_id.partner_id.email_formatted }}</field>
+        <field name="email_to">{{ object.email_from }}</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Hello <t t-out="object.contact_name or object.partner_name or ''"/>,</p>
+                <p>Thank you for contacting Appeul Holdings. We are reviewing your enquiry and will follow up about the scope and next steps.</p>
+                <p>Appeul Holdings Pvt. Ltd.</p>
+            </div>
+        </field>
+    </record>
+</odoo>

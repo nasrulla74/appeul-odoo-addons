@@ -1,0 +1,26 @@
+<odoo>
+    <template id="products" name="Products">
+        <t t-call="appeul_website.layout">
+            <t t-set="additional_title">Products</t>
+            <section class="appeul-hero">
+                <div class="container appeul-section">
+                    
+                    <h1>Products</h1>
+                    <p class="appeul-intro">Explore monthly business services from Appeul Holdings.</p>
+                    
+                </div>
+            </section>
+            <section class="container appeul-section">
+                <nav t-if="categories" class="appeul-filter" aria-label="Product categories">
+                    <a href="/appeul/products" t-att-aria-current="'page' if not active_category else None">All products</a>
+                    <a t-foreach="categories" t-as="category" t-attf-href="/appeul/products?category=#{category[0]}"
+                       t-att-aria-current="'page' if str(category[0]) == active_category else None" t-out="category[1]"/>
+                </nav>
+                <div t-if="products" class="appeul-grid">
+                    <t t-foreach="products" t-as="product"><t t-call="appeul_website.product_card"/></t>
+                </div>
+                <p t-else="">There are no published products in this category.</p>
+            </section>
+        </t>
+    </template>
+</odoo>

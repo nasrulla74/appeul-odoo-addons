@@ -1,0 +1,27 @@
+<odoo>
+    <record id="crm_lead_form_appeul" model="ir.ui.view">
+        <field name="name">crm.lead.form.appeul</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page name="appeul_intake" string="Appeul Intake" invisible="not appeul_website_id">
+                    <group>
+                        <group>
+                            <field name="appeul_website_id"/>
+                            <field name="appeul_product_id"/>
+                            <field name="appeul_plan_name" invisible="not appeul_product_id"/>
+                            <field name="appeul_assessment" invisible="not appeul_product_id"/>
+                        </group>
+                        <group invisible="not appeul_product_id">
+                            <field name="appeul_currency_id" invisible="1"/>
+                            <field name="appeul_turnover"/>
+                            <field name="appeul_transactions_known" invisible="1"/>
+                            <field name="appeul_transactions" invisible="not appeul_transactions_known"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

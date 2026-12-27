@@ -1,0 +1,13 @@
+<odoo>
+    <template id="thank_you" name="Thank You">
+        <t t-call="appeul_website.layout">
+            <t t-set="additional_title">Thank You</t>
+            <t t-set="head"><meta name="robots" content="noindex"/></t>
+            <section class="container appeul-section">
+                <h1>Thank you for getting in touch</h1>
+                <p>Our team will review your information and contact you about next steps.</p>
+                <a class="appeul-button" href="/appeul/products">Explore products</a>
+            </section>
+        </t>
+    </template>
+</odoo>

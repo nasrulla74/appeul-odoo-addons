@@ -1,0 +1,21 @@
+<odoo>
+    <template id="s_appeul_catalog" name="Appeul Product Catalog">
+        <section class="s_appeul_catalog pt48 pb48" data-snippet="s_appeul_catalog">
+            <div class="container">
+                <h2>Explore Appeul's business services</h2>
+                <a class="btn btn-primary" href="/appeul/products">View products</a>
+            </div>
+        </section>
+    </template>
+    <template id="snippets_appeul" inherit_id="website.snippets" name="Appeul Website Snippets">
+        <xpath expr="//snippets[@id='snippet_groups']/t[@id='installed_snippets_hook']" position="after">
+            <t t-if="website and website.sudo().appeul_enabled" snippet-group="appeul"
+               t-snippet="website.s_snippet_group" string="Appeul"
+               t-thumbnail="/appeul_website/static/src/img/catalog.svg"/>
+        </xpath>
+        <xpath expr="//snippets[@id='snippet_structure']" position="inside">
+            <t t-if="website and website.sudo().appeul_enabled" t-snippet="appeul_website.s_appeul_catalog"
+               group="appeul" t-thumbnail="/appeul_website/static/src/img/catalog.svg"/>
+        </xpath>
+    </template>
+</odoo>

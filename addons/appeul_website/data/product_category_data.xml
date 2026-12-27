@@ -1,0 +1,5 @@
+<odoo noupdate="1">
+    <record id="category_accounting" model="product.category">
+        <field name="name">Accounting &amp; Financial Management</field>
+    </record>
+</odoo>

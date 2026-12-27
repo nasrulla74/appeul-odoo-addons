@@ -1,0 +1,37 @@
+.appeul-site {
+    .appeul-filter {
+        display: flex;
+        gap: .65rem;
+        flex-wrap: wrap;
+        margin-bottom: 1.5rem;
+        a {
+            padding: .35rem .75rem;
+            border: 1px solid var(--appeul-supporting);
+            border-radius: 2rem;
+            text-decoration: none;
+        }
+        [aria-current="page"] {
+            background-color: var(--appeul-primary);
+            color: var(--appeul-white);
+        }
+    }
+    .appeul-detail-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        align-items: start;
+        gap: clamp(1rem, 4vw, 3rem);
+    }
+    .appeul-checklist {
+        columns: 2 13rem;
+        li { break-inside: avoid; }
+    }
+    .appeul-featured { border: 2px solid var(--appeul-accent); }
+    .appeul-price {
+        margin-bottom: 1rem;
+        strong { font-size: 1.5rem; }
+        small { display: block; }
+    }
+    @media (max-width: 767.98px) {
+        .appeul-detail-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+}

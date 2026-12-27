@@ -1,0 +1,11 @@
+<odoo>
+    <menuitem id="menu_appeul_root" name="Appeul Website" groups="base.group_system"
+              web_icon="appeul_website,static/description/icon.png" sequence="65"/>
+    <menuitem id="menu_appeul_sites" name="Website Activation" parent="menu_appeul_root"
+              action="action_appeul_website_settings" sequence="10"/>
+    <menuitem id="menu_appeul_products" parent="menu_appeul_root" action="action_appeul_products" sequence="20"/>
+    <menuitem id="menu_appeul_categories" parent="menu_appeul_root" action="action_appeul_categories" sequence="30"/>
+    <menuitem id="menu_appeul_plans" parent="menu_appeul_root" action="action_service_plan" sequence="40"/>
+    <menuitem id="menu_appeul_features" parent="menu_appeul_root" action="action_service_feature" sequence="50"/>
+    <menuitem id="menu_appeul_faqs" parent="menu_appeul_root" action="action_service_faq" sequence="60"/>
+</odoo>

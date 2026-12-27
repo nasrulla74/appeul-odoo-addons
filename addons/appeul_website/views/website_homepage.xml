@@ -1,0 +1,36 @@
+<odoo>
+    <template id="homepage" name="Appeul Holdings">
+        <t t-call="appeul_website.layout">
+            <t t-set="additional_title">Appeul Holdings</t>
+            <section class="appeul-hero">
+                <div class="container appeul-section">
+                    <div class="appeul-hero-grid">
+                        <div class="oe_structure" id="appeul_home_intro">
+                            <p class="appeul-eyebrow">Business services &#183; Maldives</p>
+                            <h1>Professional Accounting.<br/>Simplified Compliance.</h1>
+                            <p class="appeul-intro">Monthly accounting support for small businesses in the Maldives.</p>
+                            <div class="appeul-actions">
+                                <a class="appeul-button" href="/appeul/products">Explore products</a>
+                                <a class="appeul-hero-link" t-att-href="appeul_start">Get started <span aria-hidden="true">&#8594;</span></a>
+                            </div>
+                        </div>
+                        <div class="appeul-illustration" aria-hidden="true">
+                            <svg viewBox="0 0 300 220" fill="none">
+                                <rect x="48" y="31" width="168" height="140" rx="18" fill="#fff"/>
+                                <path d="M69 62h67m-67 18h34" stroke="#6500B8" stroke-width="5" stroke-linecap="round"/>
+                                <path d="M69 138h124m-109-17v17m30-28v28m30-38v38m30-53v53" stroke="#A855F7" stroke-width="6" stroke-linecap="round"/>
+                                <circle cx="217" cy="153" r="43" fill="#6500B8" stroke="#D8C8F0" stroke-width="4"/>
+                                <path d="m198 153 13 13 24-25" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section t-if="product" class="container appeul-section">
+                <p class="appeul-eyebrow">Featured product</p>
+                <t t-call="appeul_website.product_card"/>
+            </section>
+            <div class="oe_structure" id="appeul_home_sections"/>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,20 @@
+<odoo noupdate="1">
+    <record id="plan_starter" model="appeul.service.plan">
+        <field name="name">Starter</field>
+        <field name="product_tmpl_id" ref="product_accounting_essentials"/>
+        <field name="sequence">10</field>
+        <field name="featured" eval="False"/>
+    </record>
+    <record id="plan_growth" model="appeul.service.plan">
+        <field name="name">Growth</field>
+        <field name="product_tmpl_id" ref="product_accounting_essentials"/>
+        <field name="sequence">20</field>
+        <field name="featured" eval="True"/>
+    </record>
+    <record id="plan_plus" model="appeul.service.plan">
+        <field name="name">Plus</field>
+        <field name="product_tmpl_id" ref="product_accounting_essentials"/>
+        <field name="sequence">30</field>
+        <field name="featured" eval="False"/>
+    </record>
+</odoo>
