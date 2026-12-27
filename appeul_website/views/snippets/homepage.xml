@@ -1,0 +1,171 @@
+<odoo>
+    <template id="s_appeul_hero" name="Appeul Hero">
+        <section class="appeul-block s_appeul_hero" data-snippet="s_appeul_hero" data-name="Appeul Hero">
+            <div class="appeul-hero">
+                <div class="container appeul-section">
+                    <div class="appeul-hero-grid">
+                        <t t-if="appeul_custom_copy" t-out="0"/>
+                        <div t-else="">
+                            <t t-call="appeul_website.homepage_hero_copy"/>
+                        </div>
+                        <div class="appeul-illustration" aria-hidden="true">
+                            <svg viewBox="0 0 300 220" fill="none">
+                                <rect x="48" y="31" width="168" height="140" rx="18" fill="#fff"/>
+                                <path d="M69 62h67m-67 18h34" stroke="#6500B8" stroke-width="5" stroke-linecap="round"/>
+                                <path d="M69 138h124m-109-17v17m30-28v28m30-38v38m30-53v53" stroke="#A855F7" stroke-width="6" stroke-linecap="round"/>
+                                <circle cx="217" cy="153" r="43" fill="#6500B8" stroke="#D8C8F0" stroke-width="4"/>
+                                <path d="m198 153 13 13 24-25" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="homepage_hero_copy" name="Appeul Hero Copy">
+        <p class="appeul-eyebrow">Business management solutions</p>
+        <h1>Focus on your business. We'll handle the rest.</h1>
+        <p class="appeul-intro">Professional accounting and business management solutions designed for growing businesses in the Maldives.</p>
+        <div class="appeul-actions">
+            <a class="appeul-button" href="/appeul/products">Explore Our Products</a>
+            <a class="appeul-hero-link" href="/appeul/contact">Contact Us</a>
+        </div>
+    </template>
+
+    <template id="s_appeul_benefits" name="Appeul Benefits">
+        <section class="appeul-block s_appeul_benefits" data-snippet="s_appeul_benefits" data-name="Appeul Benefits">
+            <div class="container appeul-section">
+                <h2>Support for running your business</h2>
+                <div class="appeul-grid">
+                    <article class="appeul-card">
+                        <h3>Compliance-focused services</h3>
+                        <p>Organize the records you need for reporting and let us help you review filing requirements.</p>
+                    </article>
+                    <article class="appeul-card">
+                        <h3>Professional accounting</h3>
+                        <p>Keep bookkeeping, reconciliations and monthly reporting on a regular schedule.</p>
+                    </article>
+                    <article class="appeul-card">
+                        <h3>Cloud-based business management</h3>
+                        <p>Give your team a shared place to review records and keep track of administrative work.</p>
+                    </article>
+                    <article class="appeul-card">
+                        <h3>Dedicated customer support</h3>
+                        <p>Talk to the Appeul team about documents, reporting and the scope of your service.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="s_appeul_process" name="Appeul Process">
+        <section class="appeul-block s_appeul_process" data-snippet="s_appeul_process" data-name="Appeul Process">
+            <div class="container appeul-section">
+                <h2>How it works</h2>
+                <p class="appeul-intro">Outsourcing bookkeeping and routine administration gives your team more time for customers and day-to-day operations. A regular reporting schedule can also make it easier to review your records and plan ahead.</p>
+                <ol class="appeul-process">
+                    <li>Explore our products.</li>
+                    <li>Submit your business details.</li>
+                    <li>Receive a customized quotation.</li>
+                    <li>Start your service.</li>
+                </ol>
+            </div>
+        </section>
+    </template>
+
+    <template id="s_appeul_cta" name="Appeul Call to Action">
+        <section class="appeul-block s_appeul_cta" data-snippet="s_appeul_cta" data-name="Appeul Call to Action">
+            <div class="appeul-hero">
+                <div class="container appeul-section">
+                    <h2>Ready to Simplify Your Accounting?</h2>
+                    <a class="appeul-button" t-att-href="appeul_start or '/appeul/contact'">Get Started</a>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="s_appeul_contact" name="Appeul Contact">
+        <section class="appeul-block s_appeul_contact" data-snippet="s_appeul_contact" data-name="Appeul Contact">
+            <div class="container appeul-section">
+                <h2>Contact Appeul</h2>
+                <p>Tell us about your business and the support you need.</p>
+                <a class="appeul-button" href="/appeul/contact">Contact Us</a>
+            </div>
+        </section>
+    </template>
+
+    <template id="s_appeul_products" name="Appeul Product Grid">
+        <section class="appeul-block s_appeul_products" data-snippet="s_appeul_products" data-name="Appeul Product Grid">
+            <div class="appeul-tint">
+                <div class="container appeul-section">
+                    <t t-if="appeul_custom_copy" t-out="0"/>
+                    <h2 t-else="">Solutions for Your Business</h2>
+                    <div class="o_not_editable" data-appeul-section="products">
+                        <t t-if="homepage_cards is not None" t-call="appeul_website.homepage_product_cards"/>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="s_appeul_featured" name="Appeul Featured Product">
+        <section class="appeul-block s_appeul_featured" data-snippet="s_appeul_featured" data-name="Appeul Featured Product">
+            <div class="container appeul-section">
+                <h2>Featured Product</h2>
+                <div class="o_not_editable" data-appeul-section="featured"/>
+            </div>
+        </section>
+    </template>
+
+    <template id="s_appeul_pricing" name="Appeul Pricing Cards">
+        <section class="appeul-block s_appeul_pricing" data-snippet="s_appeul_pricing" data-name="Appeul Pricing Cards">
+            <div class="container appeul-section">
+                <h2>Monthly Service Plans</h2>
+                <div class="o_not_editable" data-appeul-section="pricing"/>
+            </div>
+        </section>
+    </template>
+
+    <template id="s_appeul_faq" name="Appeul FAQ Accordion">
+        <section class="appeul-block s_appeul_faq" data-snippet="s_appeul_faq" data-name="Appeul FAQ Accordion">
+            <div class="container appeul-section">
+                <h2>Frequently Asked Questions</h2>
+                <div class="o_not_editable" data-appeul-section="faq"/>
+            </div>
+        </section>
+    </template>
+
+    <template id="homepage_product_cards" name="Appeul Homepage Product Cards">
+        <div t-if="homepage_cards" class="appeul-grid">
+            <t t-foreach="homepage_cards" t-as="product" t-call="appeul_website.homepage_product_card"/>
+        </div>
+        <p t-else="">There are no published products to show.</p>
+    </template>
+
+    <template id="homepage_featured_card" name="Appeul Featured Product Card">
+        <t t-if="product" t-call="appeul_website.homepage_product_card"/>
+        <p t-else="">There are no published products to show.</p>
+    </template>
+
+    <template id="homepage_product_card" name="Appeul Homepage Product Card">
+        <article class="appeul-card">
+            <img class="appeul-product-icon" src="/appeul_website/static/src/img/catalog.svg"
+                 width="48" height="48" alt="" loading="lazy"/>
+            <p class="appeul-category" t-out="product['category']"/>
+            <h3 t-out="product['name']"/>
+            <p t-out="product['summary']"/>
+            <p>Standard package for annual sales below MVR <t t-out="'{:,}'.format(product['turnover_limit'])"/>.</p>
+            <t t-set="price" t-value="product['price']"/>
+            <p t-if="price">
+                <t t-out="price['name']"/> ?
+                <span t-if="price['starting_from']">Starting from </span>
+                <strong t-out="price['amount']"/> <t t-out="price['billing_label']"/>
+                <small t-if="price['tax_display'] == 'included'">Tax inclusive</small>
+                <small t-if="price['tax_display'] == 'excluded'">Tax exclusive</small>
+            </p>
+            <p t-else="">Request a quotation</p>
+            <a class="appeul-button" t-att-href="product['url']">View Product</a>
+        </article>
+    </template>
+</odoo>

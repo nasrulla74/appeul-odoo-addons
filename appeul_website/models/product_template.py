@@ -10,6 +10,7 @@ class ProductTemplate(models.Model):
     _inherit = "product.template"
 
     appeul_published = fields.Boolean(string="Publish in Appeul catalog")
+    appeul_featured = fields.Boolean(string="Feature on Appeul homepage")
     appeul_website_ids = fields.Many2many("website", string="Limit to websites")
     appeul_slug = fields.Char(string="Catalog URL key", copy=False)
     appeul_subtitle = fields.Char(translate=True)

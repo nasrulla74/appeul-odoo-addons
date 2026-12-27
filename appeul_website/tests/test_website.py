@@ -14,7 +14,7 @@ class TestWebsite(HttpCase):
         site.appeul_enabled = True
         self.assertEqual(site.homepage_url, home_url)
         home = self.url_open("/appeul")
-        self.assertIn("Professional Accounting", home.text)
+        self.assertIn("Focus on your business", home.text)
         dom = html.fromstring(home.content)
         self.assertFalse(dom.xpath("//header[@id='top']"))
         self.assertFalse(dom.xpath("//footer[@id='bottom']"))
@@ -23,6 +23,8 @@ class TestWebsite(HttpCase):
         self.assertTrue(any(".appeul-site" in item.text for item in stylesheets if item.ok))
         self.assertEqual(self.url_open("/appeul/about").status_code, 200)
         self.assertIn("Accounting Essentials", self.url_open("/appeul/products").text)
+        self.assertIn("Accounting Essentials", home.text)
+        self.assertNotIn("987,654.31", home.text)
 
         path = "/appeul/products/accounting-essentials"
         plan = self.env.ref("appeul_website.plan_starter")
@@ -35,11 +37,24 @@ class TestWebsite(HttpCase):
         self.assertNotIn("987,654.31", self.url_open(path).text)
         plan.price_approved = True
         self.assertIn("987,654.31", self.url_open(path).text)
+        self.assertIn("987,654.31", self.url_open("/appeul").text)
 
         plan.active = False
         self.assertNotIn(">Starter<", self.url_open(path).text)
         self.env.ref("appeul_website.product_accounting_essentials").appeul_published = False
         self.assertEqual(self.url_open(path).status_code, 404)
+
+    def test_homepage_featured_sections(self):
+        site = self.env.ref("base.default_website")
+        self.assertEqual(self.url_open("/appeul/sections/products").status_code, 404)
+        site.appeul_enabled = True
+        path = "/appeul/sections/featured"
+        self.assertIn("Accounting Essentials", self.url_open(path).text)
+        product = self.env.ref("appeul_website.product_accounting_essentials")
+        product.appeul_featured = False
+        self.assertNotIn("Accounting Essentials", self.url_open(path).text)
+        self.assertIn("Accounting Essentials", self.url_open("/appeul/products").text)
+        self.assertEqual(self.url_open("/appeul/sections/unknown").status_code, 404)
 
     def test_native_menu_setup_keeps_existing_links(self):
         site = self.env.ref("base.default_website")

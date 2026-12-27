@@ -16,6 +16,15 @@
         <xpath expr="//snippets[@id='snippet_structure']" position="inside">
             <t t-if="website and website.sudo().appeul_enabled" t-snippet="appeul_website.s_appeul_catalog"
                group="appeul" t-thumbnail="/appeul_website/static/src/img/catalog.svg"/>
+            <t t-if="website and website.sudo().appeul_enabled" t-snippet="appeul_website.s_appeul_hero" group="appeul" t-thumbnail="/appeul_website/static/src/img/catalog.svg"/>
+            <t t-if="website and website.sudo().appeul_enabled" t-snippet="appeul_website.s_appeul_benefits" group="appeul" t-thumbnail="/appeul_website/static/src/img/catalog.svg"/>
+            <t t-if="website and website.sudo().appeul_enabled" t-snippet="appeul_website.s_appeul_products" group="appeul" t-thumbnail="/appeul_website/static/src/img/catalog.svg"/>
+            <t t-if="website and website.sudo().appeul_enabled" t-snippet="appeul_website.s_appeul_featured" group="appeul" t-thumbnail="/appeul_website/static/src/img/catalog.svg"/>
+            <t t-if="website and website.sudo().appeul_enabled" t-snippet="appeul_website.s_appeul_pricing" group="appeul" t-thumbnail="/appeul_website/static/src/img/catalog.svg"/>
+            <t t-if="website and website.sudo().appeul_enabled" t-snippet="appeul_website.s_appeul_process" group="appeul" t-thumbnail="/appeul_website/static/src/img/catalog.svg"/>
+            <t t-if="website and website.sudo().appeul_enabled" t-snippet="appeul_website.s_appeul_faq" group="appeul" t-thumbnail="/appeul_website/static/src/img/catalog.svg"/>
+            <t t-if="website and website.sudo().appeul_enabled" t-snippet="appeul_website.s_appeul_cta" group="appeul" t-thumbnail="/appeul_website/static/src/img/catalog.svg"/>
+            <t t-if="website and website.sudo().appeul_enabled" t-snippet="appeul_website.s_appeul_contact" group="appeul" t-thumbnail="/appeul_website/static/src/img/catalog.svg"/>
         </xpath>
     </template>
 </odoo>

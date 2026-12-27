@@ -80,7 +80,11 @@
                                 <a t-if="appeul_privacy" t-att-href="appeul_privacy">Privacy policy</a>
                             </div>
                         </nav>
-                        <small>Copyright &#169; Appeul Holdings Pvt. Ltd.</small>
+                        <p class="appeul-footer-description">Accounting and business management services for businesses in the Maldives.</p>
+                        <p t-if="appeul_footer_product">
+                            <a t-att-href="appeul_footer_product['url']" t-out="appeul_footer_product['name']"/>
+                        </p>
+                        <small>Copyright &#169; <t t-out="appeul_copyright_year"/> Appeul Holdings Pvt. Ltd.</small>
                     </div>
                 </footer>
             </div>

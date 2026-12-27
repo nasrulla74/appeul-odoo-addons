@@ -6,6 +6,7 @@
         <field name="list_price">0</field>
         <field name="categ_id" ref="category_accounting"/>
         <field name="appeul_published" eval="True"/>
+        <field name="appeul_featured" eval="True"/>
         <field name="appeul_slug">accounting-essentials</field>
         <field name="appeul_subtitle">Basic Accounting Management &amp; GST Submission</field>
         <field name="appeul_headline">Professional Accounting. Simplified Compliance.</field>

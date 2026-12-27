@@ -46,35 +46,42 @@
             </section>
             <section class="container appeul-section">
                 <h2>Monthly service plans</h2>
-                <div t-if="plans" class="appeul-grid">
-                    <article t-foreach="plans" t-as="plan" t-attf-class="appeul-card #{'appeul-featured' if plan['featured'] else ''}">
-                        <h3 t-out="plan['name']"/>
-                        <div t-if="plan['amount']" class="appeul-price">
-                            <span t-if="plan['starting_from']">Starting from </span>
-                            <strong t-out="plan['amount']"/> <span t-out="plan['billing_label']"/>
-                            <small t-if="plan['tax_display'] == 'included'">Tax inclusive</small>
-                            <small t-if="plan['tax_display'] == 'excluded'">Tax exclusive</small>
-                        </div>
-                        <p t-elif="plan['show_quote']">Request a quotation</p>
-                        <ul t-if="plan['turnover_limit'] or plan['transaction_limit'] or plan['features']">
-                            <li t-if="plan['turnover_limit']">Annual sales below MVR <t t-out="'{:,}'.format(plan['turnover_limit'])"/></li>
-                            <li t-if="plan['transaction_limit']">Up to <t t-out="plan['transaction_limit']"/> monthly transactions</li>
-                            <li t-foreach="plan['features']" t-as="feature" t-out="feature"/>
-                        </ul>
-                        <a class="appeul-text-link" t-attf-href="#{product['apply_url']}?plan=#{plan['id']}">Enquire about this plan</a>
-                    </article>
-                </div>
-                <p t-else="">Tell us about your business so we can prepare a monthly quotation.</p>
-                <a t-if="not plans" class="appeul-button" t-att-href="product['apply_url']">Request a quotation</a>
+                <t t-call="appeul_website.plan_cards"/>
             </section>
             <section t-if="faqs" class="appeul-tint">
                 <div class="container appeul-section">
                     <h2>Frequently asked questions</h2>
-                    <details class="appeul-faq" t-foreach="faqs" t-as="faq">
-                        <summary t-out="faq[0]"/><p t-out="faq[1]"/>
-                    </details>
+                    <t t-call="appeul_website.faq_items"/>
                 </div>
             </section>
         </t>
+    </template>
+    <template id="plan_cards" name="Appeul Plan Cards">
+        <div t-if="plans" class="appeul-grid">
+            <article t-foreach="plans" t-as="plan" t-attf-class="appeul-card #{'appeul-featured' if plan['featured'] else ''}">
+                <h3 t-out="plan['name']"/>
+                <div t-if="plan['amount']" class="appeul-price">
+                    <span t-if="plan['starting_from']">Starting from </span>
+                    <strong t-out="plan['amount']"/> <span t-out="plan['billing_label']"/>
+                    <small t-if="plan['tax_display'] == 'included'">Tax inclusive</small>
+                    <small t-if="plan['tax_display'] == 'excluded'">Tax exclusive</small>
+                </div>
+                <p t-elif="plan['show_quote']">Request a quotation</p>
+                <ul t-if="plan['turnover_limit'] or plan['transaction_limit'] or plan['features']">
+                    <li t-if="plan['turnover_limit']">Annual sales below MVR <t t-out="'{:,}'.format(plan['turnover_limit'])"/></li>
+                    <li t-if="plan['transaction_limit']">Up to <t t-out="plan['transaction_limit']"/> monthly transactions</li>
+                    <li t-foreach="plan['features']" t-as="feature" t-out="feature"/>
+                </ul>
+                <a class="appeul-text-link" t-attf-href="#{product['apply_url']}?plan=#{plan['id']}">Enquire about this plan</a>
+            </article>
+        </div>
+        <p t-else="">Tell us about your business so we can prepare a monthly quotation.</p>
+        <a t-if="not plans and product" class="appeul-button" t-att-href="product['apply_url']">Request a quotation</a>
+    </template>
+    <template id="faq_items" name="Appeul FAQ Items">
+        <details class="appeul-faq" t-foreach="faqs" t-as="faq">
+            <summary t-out="faq[0]"/><p t-out="faq[1]"/>
+        </details>
+        <p t-if="not faqs">There are no published questions to show.</p>
     </template>
 </odoo>

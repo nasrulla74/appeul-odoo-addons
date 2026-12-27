@@ -9,7 +9,7 @@
     display: none;
 }
 
-.appeul-site {
+.appeul-site, .appeul-block {
     --appeul-primary: #{$appeul-primary};
     --appeul-accent: #{$appeul-accent};
     --appeul-highlight: #{$appeul-highlight};
@@ -43,6 +43,14 @@
 
     .appeul-section {
         padding-block: clamp(2.5rem, 6vw, 5rem);
+    }
+    .container {
+        max-width: 76rem;
+    }
+    .container.appeul-section, .appeul-footer > .container {
+        width: calc(100% - 2rem);
+        margin-inline: auto;
+        padding-inline: 0;
     }
     .appeul-header {
         position: sticky;
@@ -114,6 +122,10 @@
     .appeul-hero .appeul-eyebrow, .appeul-hero a.appeul-hero-link {
         color: var(--appeul-supporting);
     }
+    .s_appeul_hero .appeul-eyebrow, &.s_appeul_hero .appeul-eyebrow {
+        text-transform: uppercase;
+        letter-spacing: .06em;
+    }
     .appeul-actions {
         display: flex;
         align-items: center;
@@ -161,6 +173,7 @@
         margin-bottom: .75rem;
         border-block: 1px solid #555;
     }
+    .appeul-footer-description { max-width: 45ch; }
 
     @media (max-width: 767.98px) {
         .appeul-hero-grid { grid-template-columns: minmax(0, 1fr); }

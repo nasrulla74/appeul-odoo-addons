@@ -1,4 +1,4 @@
-.appeul-site {
+.appeul-site, .appeul-block {
     .appeul-button {
         display: inline-flex;
         justify-content: center;
@@ -34,6 +34,20 @@
         gap: 1.25rem;
     }
     .appeul-tint { background: var(--appeul-tint); }
+    &.s_appeul_benefits .appeul-grid,
+    .appeul-process {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        @media (min-width: 36rem) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        @media (min-width: 70rem) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .appeul-process {
+        gap: 1rem 2rem;
+        padding-inline-start: 1.5rem;
+        margin-top: 1.5rem;
+        li::marker { color: var(--appeul-accent); font-weight: 750; }
+    }
+    .appeul-product-icon { display: block; margin-bottom: .75rem; }
     .appeul-text-link { font-weight: 680; }
     .appeul-faq {
         border-bottom: 1px solid var(--appeul-supporting);

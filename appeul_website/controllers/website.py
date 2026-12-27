@@ -1,4 +1,4 @@
-from odoo import http
+from odoo import fields, http
 from odoo.http import request
 from odoo.tools import format_amount
 
@@ -17,7 +17,7 @@ def current_site():
     return site
 
 
-def catalog(site, slug=None):
+def catalog(site, slug=None, featured=False):
     domain = [
         ("active", "=", True), ("appeul_published", "=", True),
         ("type", "=", "service"), ("sale_ok", "=", True),
@@ -26,6 +26,8 @@ def catalog(site, slug=None):
     ]
     if slug is not None:
         domain += [("appeul_slug", "=", slug)]
+    if featured:
+        domain += [("appeul_featured", "=", True)]
     return request.env["product.template"].sudo().search(
         domain, order="appeul_sequence, name, id", limit=1 if slug is not None else None,
     )
@@ -49,6 +51,23 @@ def public_product(product):
 
 def published_plans(product):
     return product.appeul_plan_ids.filtered(lambda plan: plan.active and plan.published)
+
+
+def public_faqs(product):
+    return [(faq.name, faq.answer) for faq in product.appeul_faq_ids if faq.active and faq.published]
+
+
+def featured_catalog(site):
+    products = catalog(site, featured=True)
+    cards = []
+    for product in products:
+        card = public_product(product)
+        card["price"] = next((
+            price for plan in published_plans(product)
+            if (price := public_plan(site, plan))["amount"]
+        ), None)
+        cards.append(card)
+    return products, cards
 
 
 def public_plan(site, plan):
@@ -84,10 +103,12 @@ def render(page, site, **values):
         "appeul_menu": request.env.website._appeul_navigation(home) if site.appeul_use_website_menu else (),
         "appeul_footer_phone": site.appeul_footer_phone,
         "appeul_footer_email": site.appeul_footer_email,
+        "appeul_copyright_year": fields.Date.today().year,
         "appeul_social_embeds": site._appeul_social_embeds(),
         "appeul_privacy": site.appeul_privacy_url,
         "appeul_terms": site.appeul_terms_url,
         "appeul_start": public_product(first_product)["apply_url"] if first_product else f"{PREFIX}/contact",
+        "appeul_footer_product": public_product(first_product) if first_product else None,
     }
     return request.render(f"appeul_website.{page}", {**links, **values})
 
@@ -100,8 +121,29 @@ class AppeulWebsite(http.Controller):
         if page:
             return page
         site = current_site()
-        product = catalog(site)[:1]
-        return render("homepage", site, product=public_product(product) if product else None)
+        _, cards = featured_catalog(site)
+        return render("homepage", site, product=cards[0] if cards else None, homepage_cards=cards)
+
+    @http.route(PREFIX + "/sections/<string:section>", auth="public", website=True,
+                methods=["GET"], sitemap=False)
+    def homepage_section(self, section):
+        site = current_site()
+        views = {
+            "products": "homepage_product_cards",
+            "featured": "homepage_featured_card",
+            "pricing": "plan_cards",
+            "faq": "faq_items",
+        }
+        if section not in views:
+            raise request.not_found()
+        featured, cards = featured_catalog(site)
+        product = featured[:1]
+        values = {"homepage_cards": cards, "product": cards[0] if cards else None, "plans": [], "faqs": []}
+        if product and section == "pricing":
+            values["plans"] = [public_plan(site, plan) for plan in published_plans(product)]
+        if product and section == "faq":
+            values["faqs"] = public_faqs(product)
+        return request.render(f"appeul_website.{views[section]}", values)
 
     @http.route(PREFIX + "/products", auth="public", website=True, methods=["GET"], sitemap=False)
     def products(self, category=None, **kwargs):
@@ -138,7 +180,7 @@ class AppeulWebsite(http.Controller):
                 if feature.active and feature.published
             ],
             plans=[public_plan(site, plan) for plan in published_plans(product)],
-            faqs=[(faq.name, faq.answer) for faq in product.appeul_faq_ids if faq.active and faq.published],
+            faqs=public_faqs(product),
         )
 
     @http.route(PREFIX + "/about", auth="public", website=True, methods=["GET"], sitemap=False)
